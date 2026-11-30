@@ -1,6 +1,7 @@
 {
   "version": "v1",
   "blocklist": [],
+  "assetlib_auth_method": "PER_LIBRARY",
   "data": [
     {
       "schema_version": "1.0.0",
@@ -87,6 +88,27 @@
       "archive_url": "./mographwerks-1.0.0-beta.29.zip",
       "archive_size": 323033,
       "archive_hash": "sha256:bd60d760f5e6d41fdd7fa590fee11ca7b02194713ee110885955e4b8fce0ed03"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "archwerks",
+      "name": "Archwerks",
+      "tagline": "Parametric archviz objects: stairs, walls, roofs and more",
+      "version": "0.60.0",
+      "type": "add-on",
+      "maintainer": "Rob Travis <rob@vivinel.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.2.0",
+      "tags": [
+        "Add Mesh",
+        "Modeling",
+        "Object"
+      ],
+      "archive_url": "./archwerks-0.60.0.zip",
+      "archive_size": 434684,
+      "archive_hash": "sha256:07e018c1fb3a3451bdbf11eb0a7e974ea7957eba4b14c7b77e70c0344c8a2336"
     }
   ]
 }
