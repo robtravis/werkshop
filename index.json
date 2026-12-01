@@ -94,7 +94,7 @@
       "id": "archwerks",
       "name": "Archwerks",
       "tagline": "Parametric archviz objects: stairs, walls, roofs and more",
-      "version": "0.60.1",
+      "version": "0.60.2",
       "type": "add-on",
       "maintainer": "Rob Travis <rob@vivinel.com>",
       "license": [
@@ -106,9 +106,9 @@
         "Modeling",
         "Object"
       ],
-      "archive_url": "./archwerks-0.60.1.zip",
-      "archive_size": 435151,
-      "archive_hash": "sha256:c177d63b376d898449838d7b97913d9dc900450c9b14e1ebf663d1b29104c2b5"
+      "archive_url": "./archwerks-0.60.2.zip",
+      "archive_size": 435992,
+      "archive_hash": "sha256:d5d96104be7980d24bd0b29b45009ba80589ef6db6b78417f453837bb5ac7edb"
     }
   ]
 }
