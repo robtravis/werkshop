@@ -61,6 +61,42 @@ under your layers.
 
 ---
 
+## Artwork from Illustrator
+
+A panel in Illustrator sends artwork straight into the open comp, in the same position it had on
+the artboard. It's a separate install, for Illustrator 2022 or later.
+
+**[Download the Illustrator panel 1.0.0](../illustrator/Afterwerks-Illustrator-1.0.0.zxp)**
+
+### Install the panel
+
+1. Install Afterwerks in Blender first.
+2. Open the downloaded `.zxp` file with a free installer such as **ZXP Installer**. If it warns that the
+   publisher isn't verified, choose to install anyway.
+3. Quit Illustrator and open it again.
+
+If the installer doesn't work, change the file's ending from `.zxp` to `.zip` and unzip it into a folder
+named `Afterwerks`. Put that folder here, then restart Illustrator:
+
+- **Mac:** `~/Library/Application Support/Adobe/CEP/extensions`
+- **Windows:** `%APPDATA%\Adobe\CEP\extensions`
+
+### Send artwork to Blender
+
+1. In Blender, open a comp on the **Afterwerks** workspace and leave it open.
+2. In Illustrator, choose **Window ▸ Extensions ▸ Afterwerks**.
+3. Select some artwork and click the main button. Hold it for **Split into layers** or **Combine as one layer**.
+
+The other two buttons make a comp the size of the active artboard, and send every visible layer at once.
+The panel also lists your layers: click the arrow beside one to send just that layer. Sending the same
+artwork again updates its layer in Blender.
+
+Gradients arrive as a single color, dashed lines arrive solid, and clipping masks are ignored.
+
+This is the panel's first release, and it has only been tested on a Mac so far.
+
+---
+
 ## Shortcuts
 
 Most match After Effects. On Windows, use Ctrl for Cmd and Alt for Option. Keep the mouse over the
@@ -91,7 +127,7 @@ timeline, or over the viewer for the tools.
   layers show.
 - **Movies.** A movie that is partly see-through may not blend correctly over other layers.
 - **Exact Color** has no effect while a movie layer sits over a live 3D scene.
-- **Not included:** particles, physics and cloth. The Illustrator panel isn't part of this beta.
+- **Not included:** particles, physics and cloth.
 
 ---
 
