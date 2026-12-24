@@ -5,6 +5,37 @@
   "data": [
     {
       "schema_version": "1.0.0",
+      "id": "afterwerks",
+      "name": "Afterwerks",
+      "tagline": "After Effects style comps and layers from native Blender objects",
+      "version": "1.0.0-beta.1",
+      "type": "add-on",
+      "maintainer": "Rob Travis <rob@vivinel.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.3.0",
+      "website": "https://robtravis.github.io/werkshop/docs/afterwerks.html",
+      "copyright": [
+        "2026 Rob Travis",
+        "2026 Blender Everything",
+        "2019-2025 Cosmonavt Ltd."
+      ],
+      "permissions": {
+        "files": "Import footage and artwork, write renders",
+        "clipboard": "Copy and paste layers, keyframes and effects"
+      },
+      "tags": [
+        "Animation",
+        "Compositing",
+        "Grease Pencil"
+      ],
+      "archive_url": "./afterwerks-1.0.0-beta.1.zip",
+      "archive_size": 1104237,
+      "archive_hash": "sha256:aeee4a0cb17df5bf2fc4daa945d6d56fb90b15e3a1b250b04b58dc8559e38c3b"
+    },
+    {
+      "schema_version": "1.0.0",
       "id": "werkbench",
       "name": "Werkbench",
       "tagline": "Origin, align, transform and parametric primitives",

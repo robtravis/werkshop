@@ -11,6 +11,7 @@ Blender add-ons for motion design, by [Rob Travis](https://github.com/robtravis)
 | **[Motionwerks](docs/motionwerks.md)** | Cue-based staged animation, triggered on markers |
 | **[Camerawerks](docs/camerawerks.md)** | Shot-based camera moves *(the Camera half of the Motionwerks tab)* |
 | **[Sketchwerks](docs/sketchwerks.md)** | Realtime hand-drawn line art |
+| **[Afterwerks](docs/afterwerks.md)** | After Effects style comps and layers *(needs Blender 5.3)* |
 
 ### For Cinema 4D
 
