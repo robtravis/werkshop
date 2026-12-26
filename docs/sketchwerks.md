@@ -115,14 +115,32 @@ Do not also make the parent a line set. An object in two line-set sources is dra
 
 Line art on a real building is heavy. In order of effect:
 
+- **Cache Source** is the single biggest lever, and it changes nothing about your lines.
+  Hiding a line behind geometry means tracing a ray to the camera, and the structure that
+  makes those rays fast has to be rebuilt every time the source mesh changes identity, which
+  on an animated scene is every frame. Cache Source gathers the source once into a helper
+  object and reads that instead, so the structure survives. On a 7.6 million poly interior it
+  took one evaluation from 11,055 ms to 1,580 ms, with byte-identical output. Rebuild it when
+  the source models themselves change.
+- **Fast Viewport** switches every line set to a coarser detail limit for camera work, and
+  also drops the occlusion raycast and the wobble while you work. All three are viewport-only
+  values, so leaving it on can never change a render. About 1.8x on top of the cache.
 - **Detail Limit** stops the system drawing finer than the render can resolve. It is
   camera-derived and self-tuning, and applies to renders as well as the viewport.
-- **Fast Viewport** switches every line set to a coarser detail limit for camera work. It
-  writes a viewport-only value, so leaving it on can never coarsen a render.
+- **Simplify (mm)** welds source points closer together than the distance you give. This one
+  does reach your renders. On hard-surface architecture 5 mm is hard to see and worth about
+  3x; soft furnishings lose their edges long before cabinetry does, so judge it on the
+  surfaces you care about rather than on the whole frame.
 - **Cull Off-Camera** removes source objects the camera never sees across the whole frame
   range. Press again to restore.
-- **Build Proxy Occluder** builds a low-poly stand-in for the occlusion raycast, which is the
-  biggest win when that raycast dominates.
+- **Build Proxy Occluder** builds a low-poly stand-in for the occlusion raycast. It mattered
+  more before Cache Source existed, because the raycast was then about three quarters of the
+  cost; cached, it is closer to a fifth.
+
+> Splitting dense props such as upholstered furniture into their own line set to simplify
+> them separately sounds right and does not pay. Cost tracks the number of points the lines
+> are drawn from, not the polygon count, and dense furniture carries few drawn edges for its
+> size. One line set with a modest Simplify beats the split and is less to keep in sync.
 
 > Synthetic test scenes are not a guide here. Simple cubes evaluate hundreds of times faster
 > than an Archipack house. Judge performance on your real scene.
@@ -162,6 +180,11 @@ rendering.
 - After updating, press **Update Node Group** in the panel header. It regenerates the node
   group from the new code while keeping every line set's settings, materials and keyframes.
   Sockets added in a new version only appear after this runs.
+- **Beta 5** adds **Cache Source**, which makes heavy scenes several times faster without
+  changing a single line, and teaches Fast Viewport to drop the occlusion raycast and the
+  wobble as well as coarsening detail. See Performance above. It also fixes Smudge on Apple
+  GPUs, where it drew nothing on Blender 5.2 and crashed 5.3. Press **Update Node Group** to
+  pick it up.
 - **Beta 4** reveals the matte spatially instead of fading it. The dissolve raises a
   threshold against a world-locked noise pattern, so the matte is always fully opaque or
   fully clear and fills in region by region as the drawing lands. Fading it could not work:
