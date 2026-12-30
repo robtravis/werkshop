@@ -4,10 +4,12 @@
 stopwatches, effects, masks, mattes and precomps. Every layer is a normal Blender object with
 normal keyframes, so a saved comp renders the same with the add-on switched off.
 
-Switch: **Blender · Afterwerks**, at the top right of the window
+Where to find it: the **Afterwerks** and **Drawing** tabs, beside Layout at the top of the window
 
-> ⚠ **Beta 1, and it needs Blender 5.3 or newer.** It has been tested on a Mac only so far.
+> ⚠ **Beta 2, and it needs Blender 5.3 or newer.** It has been tested on a Mac only so far.
 > Windows and Linux reports are very welcome.
+
+[Release notes and what to test](afterwerks-releases.md)
 
 ---
 
@@ -23,11 +25,14 @@ Switch: **Blender · Afterwerks**, at the top right of the window
 3. Tick **Check for Updates on Startup** and press **Create**.
 4. Find **Afterwerks** under Get Extensions and press **Install**. Updates then arrive through Blender.
 
+New files open with the **Afterwerks** and **Drawing** tabs. In a file you already had, choose
+**Window ▸ Add Afterwerks Workspaces**.
+
 ---
 
 ## Your first comp
 
-1. Click **Afterwerks** at the top right. Click **Blender** beside it to go back to your own workspace.
+1. Click the **Afterwerks** tab. Its menus appear after Blender's own.
 2. Choose **Composition ▸ New Composition**, or **Composition ▸ New from Template** for a finished design.
 3. Choose **Layer ▸ New ▸ Text**, then double-click the text in the viewer and type. Press **Esc** when you're done.
 4. Twirl the layer open in the timeline and click the stopwatch beside **Position** to set a keyframe.
@@ -36,7 +41,59 @@ Switch: **Blender · Afterwerks**, at the top right of the window
 6. Drag an effect from **Effects & Presets** onto the layer. Its settings are in **Effect Controls**.
 7. Press **Space** to play, and choose **Composition ▸ Export** for an MP4, a ProRes movie or PNG frames.
 
-If the panels are ever missing, choose **Window ▸ Reset Panel Layout**.
+The bar below the viewer holds **Draft**, **Colors** and the comp's background. To move, undock or close
+a panel, use the panel's own menu. If panels are ever missing, choose
+**Window ▸ Afterwerks Panels ▸ Reset Panel Layout**.
+
+---
+
+## Shapes and drawing
+
+- **Shapes:** hold the shape button for Rectangle, Ellipse, Polygon, Star, Arrow and Connect. Set the fill,
+  stroke and width in the bar above the viewer before you draw. Either one can be None.
+- **Pen and Brush:** both make paths you can edit, keyframe and trim. The Brush has presets and an Eraser.
+- **Connect:** draws a line between two layers that stays attached as they move.
+- **Drawing layers:** for frame-by-frame work. The Drawing button makes one and opens the **Drawing** tab,
+  which has Blender's own brushes and onion skin.
+
+## Groups and nulls
+
+Select layers and press **Cmd+G** to group them. A group moves, scales, fades and hides its layers together,
+and its arrow folds them away. The **Null** button makes a null from the selected layers.
+
+### Combine shapes
+
+Select two or more shapes and click one of the overlapping-squares buttons in the bar below the viewer. The
+one in use stays lit: click it again to get the separate shapes back. The small arrow holds **Minus Back**,
+**Trim** and **Crop**. You can also click the two squares beside a group's name in the timeline.
+
+- **Unite**, **Intersect** and **Exclude** work as in Illustrator's Pathfinder.
+- **Minus Front** cuts the upper shapes out of the bottom one. **Minus Back** cuts the lower shapes out of
+  the top one.
+- **Trim** cuts away what is hidden behind other shapes. **Crop** uses the top shape to frame the ones below
+  it. In both, every shape keeps its own color.
+- **Normal** brings the separate shapes back.
+
+The shapes stay as layers inside the group, so you can move, animate or reorder them and the result follows.
+Fill, stroke, opacity and effects belong to the group. Only 2D shape, solid and text layers can go in one.
+
+**Divide**, the button beside the row, cuts shapes apart where they overlap and makes a layer from each piece, so every
+piece can move on its own. An open path with no fill cuts like a knife. The originals stay in the comp, hidden.
+
+### Edit inside a group
+
+Double-click a group in the viewer to work inside it. A bar across the top shows where you are, and a dashed
+frame surrounds the group. Nothing outside it can be clicked in the viewer, and shapes that only cut are
+outlined. Double-click again to go into a group within it, or to see a path's points.
+
+What you draw or paste goes into the group. Press **Esc** to step out one level, or click the arrow or a
+name in the bar. None of this shows in playback or renders.
+
+## Copies and falloffs
+
+Drag **Cloner** onto a layer to copy it onto a grid, circle or path. In **Effect Controls**, choose
+**Add Falloff** to make a shape that changes the copies it touches: their position, scale, angle, opacity or
+color. Move or keyframe it like any layer.
 
 ---
 
@@ -47,6 +104,7 @@ If the panels are ever missing, choose **Window ▸ Reset Panel Layout**.
 3. To make it follow something, open its **Parent** menu, choose **3D Object** and pick the object.
 4. To place it inside the scene, turn on **Layer ▸ 3D Layer**. At 0° X Rotation it lies flat, at 90° it stands up.
 5. Turn on **Layer ▸ Always in Front** if walls should never hide it.
+6. To animate one of your 3D objects from the timeline, click **+ 3D Object** below it and pick the object.
 
 A look such as AgX or ACES also changes label colors. **Colors**, in the bar below the viewer, decides:
 
@@ -83,7 +141,7 @@ named `Afterwerks`. Put that folder here, then restart Illustrator:
 
 ### Send artwork to Blender
 
-1. In Blender, open a comp on the **Afterwerks** workspace and leave it open.
+1. In Blender, open a comp in the **Afterwerks** tab and leave it open.
 2. In Illustrator, choose **Window ▸ Extensions ▸ Afterwerks**.
 3. Select some artwork and click the main button. Hold it for **Split into layers** or **Combine as one layer**.
 
@@ -93,7 +151,7 @@ artwork again updates its layer in Blender.
 
 Gradients arrive as a single color, dashed lines arrive solid, and clipping masks are ignored.
 
-This is the panel's first release, and it has only been tested on a Mac so far.
+The panel hasn't changed since beta 1, so there's no need to reinstall it. It has only been tested on a Mac so far.
 
 ---
 
@@ -110,6 +168,9 @@ timeline, or over the viewer for the tools.
 | Previous or next keyframe | J, K |
 | Move the layer's start or end to the playhead | [ or ] |
 | Trim the layer's start or end to the playhead | Option+[ or Option+] |
+| Group, ungroup | Cmd+G, Cmd+Shift+G |
+| Select a range, add or remove one layer | Shift+click, Cmd+click |
+| Kern the letters beside the cursor, while typing | Option+Left or Option+Right |
 | Duplicate, split | Cmd+D, Cmd+Shift+D |
 | New solid, new mask | Cmd+Y, Cmd+Shift+N |
 | Pre-compose | Cmd+Shift+C |
@@ -125,6 +186,9 @@ timeline, or over the viewer for the tools.
   viewer while you animate. Renders are not affected.
 - **3D comps inside other comps.** Until you click **Render Precomp** on that layer, only its flat
   layers show.
+- **Normal groups** fade each layer on its own, so overlapping layers show through each other. Pre-compose them
+  for a flat fade.
+- **Cloner.** Every copy shows the same moment of the layer's own animation.
 - **Movies.** A movie that is partly see-through may not blend correctly over other layers.
 - **Exact Color** has no effect while a movie layer sits over a live 3D scene.
 - **Not included:** particles, physics and cloth.

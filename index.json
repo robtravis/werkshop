@@ -8,7 +8,7 @@
       "id": "afterwerks",
       "name": "Afterwerks",
       "tagline": "After Effects style comps and layers from native Blender objects",
-      "version": "1.0.0-beta.1",
+      "version": "1.0.0-beta.2",
       "type": "add-on",
       "maintainer": "Rob Travis <rob@vivinel.com>",
       "license": [
@@ -30,9 +30,9 @@
         "Compositing",
         "Grease Pencil"
       ],
-      "archive_url": "./afterwerks-1.0.0-beta.1.zip",
-      "archive_size": 1104237,
-      "archive_hash": "sha256:aeee4a0cb17df5bf2fc4daa945d6d56fb90b15e3a1b250b04b58dc8559e38c3b"
+      "archive_url": "./afterwerks-1.0.0-beta.2.zip",
+      "archive_size": 1308506,
+      "archive_hash": "sha256:b3f52b83119165e868631de77902f7ccaf9f840e5dcc0633b3f1423916508d3a"
     },
     {
       "schema_version": "1.0.0",
