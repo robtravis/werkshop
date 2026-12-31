@@ -4,6 +4,15 @@
 
 ---
 
+## 1.0.0-beta.3
+
+- **Affinity:** send vector art and pixel layers straight from Affinity into your comp. See
+  [Artwork from Affinity](afterwerks.md#artwork-from-affinity).
+- New comps are 24 fps and 10 seconds long.
+- The guide shortcuts now only work in the Afterwerks tab, like the rest.
+
+---
+
 ## 1.0.0-beta.2
 
 **Updating:** **Edit ▸ Preferences ▸ Get Extensions ▸ Check for Updates**, then restart Blender.

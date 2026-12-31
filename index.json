@@ -8,7 +8,7 @@
       "id": "afterwerks",
       "name": "Afterwerks",
       "tagline": "After Effects style comps and layers from native Blender objects",
-      "version": "1.0.0-beta.2",
+      "version": "1.0.0-beta.3",
       "type": "add-on",
       "maintainer": "Rob Travis <rob@vivinel.com>",
       "license": [
@@ -23,6 +23,7 @@
       ],
       "permissions": {
         "files": "Import footage and artwork, write renders",
+        "network": "Receive art from Affinity on this computer only",
         "clipboard": "Copy and paste layers, keyframes and effects"
       },
       "tags": [
@@ -30,9 +31,9 @@
         "Compositing",
         "Grease Pencil"
       ],
-      "archive_url": "./afterwerks-1.0.0-beta.2.zip",
-      "archive_size": 1308506,
-      "archive_hash": "sha256:b3f52b83119165e868631de77902f7ccaf9f840e5dcc0633b3f1423916508d3a"
+      "archive_url": "./afterwerks-1.0.0-beta.3.zip",
+      "archive_size": 1329509,
+      "archive_hash": "sha256:99a72bc3a5f25b63ce3b8352ab1ad7991b3266b486f6c70085a837e25b5ce5a2"
     },
     {
       "schema_version": "1.0.0",

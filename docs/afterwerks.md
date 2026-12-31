@@ -155,6 +155,44 @@ The panel hasn't changed since beta 1, so there's no need to reinstall it. It ha
 
 ---
 
+## Artwork from Affinity
+
+Three scripts send artwork from Affinity straight into the open comp, in the same position it had on
+the artboard. They need the current Affinity app, version 3.3 or later, not Affinity Designer 2.
+
+### Set it up once
+
+1. In Affinity, open **Settings ▸ Scripting** and turn on **Enable Affinity Scripting**.
+2. In Blender, choose **Layer ▸ New ▸ Add Scripts to Affinity**. Affinity opens and adds them.
+3. In Affinity, choose **Window ▸ Scripting ▸ Scripts Library** and dock the panel where you like.
+
+### Send artwork to Blender
+
+1. In Blender, open a comp in the **Afterwerks** tab and leave it open.
+2. In Affinity, select some artwork.
+3. In the Scripts Library, run one of these:
+   - **Push to Afterwerks Vector** makes one layer per selected object. Shapes and text stay editable, and
+     pixel layers and embedded images arrive as image layers.
+   - **Push to Afterwerks Vector, Split Groups** gives each object inside a group its own layer.
+   - **Push to Afterwerks Pixel** sends everything as images that look the way Affinity draws them,
+     layer effects and masks included. Use it when the look matters more than editing the shapes.
+
+The first time you run each script, Affinity warns that it isn't trusted. Choose **Trust & Run**.
+
+Sending the same artwork again updates its layer in Blender. To make that work, each object gets a small
+hidden tag, so Affinity will ask you to save the document.
+
+The scripts have network access so they can reach Blender. They only talk to Blender on your own computer.
+
+Images are stored inside your .blend file. They arrive at the document's resolution, converted to 8-bit sRGB color, so
+scaling one up a lot softens it.
+
+In vector art, gradients arrive as a single color, dashed lines arrive solid, strokes are centered on the
+path, and layer effects and masks are left out. Blend modes are never sent, so set them in Afterwerks. An
+adjustment layer on its own can't be sent. It has only been tested on a Mac so far.
+
+---
+
 ## Shortcuts
 
 Most match After Effects. On Windows, use Ctrl for Cmd and Alt for Option. Keep the mouse over the
